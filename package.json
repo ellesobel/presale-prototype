@@ -1,0 +1,22 @@
+{
+  "name": "ticketmaster-presale-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Usability-testing prototype for a redesigned ticket presale waiting room and queue.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.1.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
