@@ -6,60 +6,22 @@
 
 ## Running a session
 
-1. Type the **Participant ID** (e.g. P1).
-2. Press **Start 1. Filters**, **2. Seat taken**, **3. Change** or **4. Long queue**. The participant window jumps to that task's scenario with a fresh, identical site.
-3. The participant reads the scenario and presses **Start** (the clock starts here), then **I'm done**. In Task 4 the button is **Leave the queue**. **Show scenario** in their bottom bar re-opens the text.
-4. Type notes as you watch; **Enter** logs them with a timestamp.
-5. Press **Export JSON** / **Export CSV** after each task. Every run is kept under **All sessions on this laptop**.
+1. Press **Start 1. Filters**, **2. Seat taken** or **3. Change**. The participant window jumps to that task's scenario with a fresh, identical site. Press the same button again to restart it.
+2. The participant reads the scenario and presses **Start** (the clock starts here), then **I'm done**. **Show scenario** in their bottom bar re-opens the text.
 
 Ask the Single Ease Question and the stress rating out loud after each task (they aren't in the app).
 
-| Button | What it does |
-|---|---|
-| Reset this task | Same participant and task, fresh site, back to the scenario screen (new log). |
-| End task (abandoned) | Ends the task now and logs it as *abandoned*. |
-| Take a seat now (task 2) | Another buyer takes the seats being viewed. If none are selected, it fires 1.5 s after the next pick. |
-| End hold early (tasks 2, 3) | The cart's hold runs out now: seats released, "hold expired" screen. |
-| Send friend's message (task 3) | Sam's text appears immediately. |
-| Trigger checkout error (task 3) | The next Place Order fails once with a payment-verification error. |
+The admin page is deliberately just the start buttons. Scenario text, Sam's message and each task's behaviour are set in code, in `lib/harness.ts` (`DEFAULT_HARNESS`). Events are still logged in the background, but there is no export button any more.
 
-## The four tasks
+## The three tasks
 
-| Task | Flow | What it tests | Default setup |
+| Task | Flow | What it tests | Setup |
 |---|---|---|---|
-| 1. Filters | 1-min waiting room → 30 s queue → seats | Finding seats under constraints ($150, 100s); noticing the checklist | Filters work normally; fees included |
-| 2. Seat taken | 30 s queue → seats | Losing the seats you're viewing | Seats taken 20 s after a pick; inline banner; auto-move |
+| 1. Filters | 1-min waiting room → 30 s queue → seats | Finding two seats together under constraints ($150, 100s); noticing the checklist | Filters work normally; fees included |
+| 2. Seat taken | 30 s queue → seats | Buying four tickets ($300, close to the stage) when the seats being viewed are taken | Seats taken 20 s after a pick; inline banner; auto-move to similar seats |
 | 3. Change & checkout | 30 s queue → seats | Changing seats from checkout when Sam texts that they broke their leg and need ADA seats | Text on first reaching checkout; change from checkout. Until the text, wheelchair spaces look like ordinary seats, and any picked become ordinary (logged as `adaConcealed`) |
-| 4. Long queue | 15-min queue | When they give up, and whether the card told them the truth | Low odds: sells out about ⅔ through |
 
-## Task settings (under "Task settings and scenario text", optional)
-
-Changes apply live unless marked *next start*. **Bold** = the prototype's normal behaviour. Every task's **Scenario text** is editable; its first line is shown as a bold headline.
-
-**1. Filters**
-- *Filter behaviour*: **Working normally** · *Slow* (old results stay, with "Updating results…", for *Delay (ms)*) · *Changing one resets the others* (setting price, level, ticket type or ADA clears the other three; quantity and sort are kept) · *One filter is ignored* (looks applied; results ignore it).
-- *Fees*: **Included in listed price** · *Added at checkout* (pre-fee prices in listings; fees and tax added at checkout).
-
-**2. Seat taken**
-- *Trigger*: *After N seconds* viewing a pick (once) · *On Add To Cart* (once) · *Manual only* · **Random, by other buyers**.
-- *Notification*: *Pop-up* · **Inline banner** · *Silent* (the seats just vanish). *Message* is its first sentence.
-- *Recovery help*: *Suggest similar seats* (they choose) · **Auto-move** · *None*.
-- *Hold timer*: **On, 300 s (5 min)**, or Off (no clock; never expires).
-
-**3. Change & checkout**
-- *Friend's message*: **On first reaching checkout** · *Manual only* · *Off*. The sender's name and the text are editable.
-- *Changing seats*: **From checkout, tickets stay held** ("Change seats" link) · *Must remove tickets, then re-pick*.
-- *Timer on change*: **Off** (a swap keeps the remaining time) · On (a swap restarts the hold).
-- *New price*: **Shown quietly** · *Called out* ("Your total changed from $X to $Y").
-- *Checkout*: **Standard** · *Extra confirm step* · *One payment error on first try*.
-
-**4. Long queue** (*next start*)
-- *Queue length (min)*: default 15.
-- *Odds of getting tickets*: *Normal* · *Medium* · **Low** (~30% at the start; sells out about ⅔ through; the default for this task) · *Very low* (~10%; sells out about 60% through).
-- *Estimate starts at* / *jumps at*: the time-left figure starts at 8:00 (though the line really takes 15 min), counts down, then at 3 min in jumps up to the real time left (~12:00). Logged as `estimate_jump`. Set the first to 0 for an accurate estimate.
-- **Leave the queue** logs `gave_up`, recording what the card showed (`shownSecondsLeft`, `shownOdds`, people ahead, tickets remaining) and what was really true (`trueSecondsLeft`, `wouldHaveGotTickets`). If they stay, the card turns "Tickets Are Sold Out".
-
-**Tasks 2 & 3:** *Queue before task (s)*, default 15 (*next start*).
+Task 4 (the long queue) has been retired: it no longer appears on the admin page.
 
 ## Built-in behaviour worth knowing
 

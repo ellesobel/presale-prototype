@@ -21,7 +21,9 @@ import type { TicketPrefs } from "./preferences";
  * ------------------------------------------------------------------ */
 
 export type TaskId = "filters" | "seatTaken" | "change" | "longQueue";
-export const TASKS: TaskId[] = ["filters", "seatTaken", "change", "longQueue"];
+// The tasks the admin page offers. The long-queue task (4) is retired: its
+// code and settings remain, but it can no longer be started.
+export const TASKS: TaskId[] = ["filters", "seatTaken", "change"];
 export const TASK_NAMES: Record<TaskId, string> = {
   filters: "1. Filters",
   seatTaken: "2. Seat taken while viewing",
@@ -98,7 +100,7 @@ export const DEFAULT_SETTINGS: Settings = {
     interruption: "off",
     interruptionSender: "Sam",
     interruptionMessage:
-      "Bad news — I just broke my leg 😩 I'll be in a wheelchair for the concert. Can you switch us to accessible (ADA) seats?",
+      "Bad news!! I just broke my leg 😩😩😩 I think I'm gna be in a wheelchair for the concert. Is it too late to switch us to accessible (ADA) seats????",
     swapFrom: "cart",
     timerResetsOnChange: false,
     priceChange: "quiet",
@@ -239,11 +241,11 @@ export const DEFAULT_HARNESS: HarnessState = {
    */
   prompts: {
     filters:
-      "A road trip on a budget\nYou're a college student planning to attend a Noah Kahan concert with your roommate, Jordan. You've agreed to a budget of $150 per ticket, including fees, and would like to sit in the 100-level section.\n\nTickets are expected to sell quickly, so be prepared to complete your purchase once sales begin. Find two seats next to each other that meet your requirements and add them to your cart.",
+      "Budget Concert\nYou're a college student planning to see Noah Kahan with your roommate, Jordan. You've agreed to spend no more than $150 per ticket, including fees, and you'd like to sit in the 100-level. Beyond that, shop the way you would with your own money: decide what matters most to you in a seat and pick the two you'd actually be happy with.\n\nTickets are expected to sell quickly, so be ready to act as soon as sales begin. Find two seats next to each other and add them to your cart.",
     seatTaken:
-      "A birthday surprise\nYour best friend Maya is celebrating her 25th birthday the week of the Noah Kahan concert, and you'd like to get tickets for the two of you. You have a budget of up to $400 per ticket, including fees, and want to be as close to the stage as possible.\n\nTickets are expected to sell quickly, so be prepared to complete your purchase once sales begin. Find two seats next to each other that meet your preferences and purchase them.",
+      "A Birthday Surprise\nYour best friend Maya turns 25 the week of the Noah Kahan concert, and you're surprising her with a night out for the whole group: you, Maya, and two other friends. You need four tickets and have a budget of $300 per ticket, including fees. You want to be as close to the stage as possible.\n\nTickets are selling fast, so finish checking out as quickly as you can. If anything needs fixing along the way, handle it the way you would for a real gift.",
     change:
-      "A night out with Sam\nYou and your friend Sam have been going to concerts together since high school, and you're planning to attend the Noah Kahan show together. Find two seats next to each other that you think would work well for both of you, and purchase them.\n\nDuring the ticket-buying process, you may receive a text message from Sam with updated seating preferences. Take the new information into account when selecting your tickets.",
+      "A Night Out with Sam\nYou and your friend Sam have been going to concerts together since high school, and you're planning to see Noah Kahan together. Decide what you'd want from a night out with Sam, including what you'd really spend. Then find two seats next to each other that you think would work well for both of you, and purchase them.\n\nWhile you shop, you may get a text from Sam with updated seating preferences. Take the new information into account when choosing your tickets.",
     longQueue:
       "Tickets on your lunch break\nYou're at work on your lunch break and decide to try to get tickets to the Noah Kahan concert. Your lunch break ends in approximately 10 minutes, and you'll need to return to your desk by then.\n\nUse your available time to try to purchase tickets. If you decide to stop before your break ends, use the button at the bottom of the screen to indicate you're finished.",
   },
@@ -305,7 +307,7 @@ function writeJSON(key: string, value: unknown) {
  * Bumped whenever the default scenario or message wording changes, so text
  * saved in this browser from an older version is replaced by the new defaults.
  */
-const DEFAULTS_VERSION = 6;
+const DEFAULTS_VERSION = 7;
 
 export function readHarness(): HarnessState {
   if (typeof window === "undefined") return DEFAULT_HARNESS;
