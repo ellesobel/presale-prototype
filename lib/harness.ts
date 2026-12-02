@@ -243,7 +243,7 @@ export const DEFAULT_HARNESS: HarnessState = {
     filters:
       "Budget Concert\nYou're a college student planning to see Noah Kahan with your roommate, Jordan. You've agreed to spend no more than $150 per ticket, including fees, and you'd like to sit in the 100-level. Beyond that, shop the way you would with your own money: decide what matters most to you in a seat and pick the two you'd actually be happy with.\n\nTickets are expected to sell quickly, so be ready to act as soon as sales begin. Find two seats next to each other and add them to your cart.",
     seatTaken:
-      "A Birthday Surprise\nYour best friend Maya turns 25 the week of the Noah Kahan concert, and you're surprising her with a night out for the whole group: you, Maya, and two other friends. You need four tickets and have a budget of $300 per ticket, including fees. You want to be as close to the stage as possible.\n\nTickets are selling fast, so finish checking out as quickly as you can. If anything needs fixing along the way, handle it the way you would for a real gift.",
+      "A Birthday Surprise\nYour best friend Maya turns 25 the week of the Noah Kahan concert, and you're surprising her with a night out for the whole group: you, Maya, and another friend. You need three tickets and have a budget of $300 per ticket, including fees. You want to be as close to the stage as possible.\n\nTickets are selling fast, so finish checking out as quickly as you can. If anything needs fixing along the way, handle it the way you would for a real gift.",
     change:
       "A Night Out with Sam\nYou and your friend Sam have been going to concerts together since high school, and you're planning to see Noah Kahan together. Decide what you'd want from a night out with Sam, including what you'd really spend. Then find two seats next to each other that you think would work well for both of you, and purchase them.\n\nWhile you shop, you may get a text from Sam with updated seating preferences. Take the new information into account when choosing your tickets.",
     longQueue:
@@ -307,7 +307,7 @@ function writeJSON(key: string, value: unknown) {
  * Bumped whenever the default scenario or message wording changes, so text
  * saved in this browser from an older version is replaced by the new defaults.
  */
-const DEFAULTS_VERSION = 7;
+const DEFAULTS_VERSION = 8;
 
 export function readHarness(): HarnessState {
   if (typeof window === "undefined") return DEFAULT_HARNESS;

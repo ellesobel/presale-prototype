@@ -18,7 +18,7 @@ The admin page is deliberately just the start buttons. Scenario text, Sam's mess
 | Task | Flow | What it tests | Setup |
 |---|---|---|---|
 | 1. Filters | 1-min waiting room → 30 s queue → seats | Finding two seats together under constraints ($150, 100s); noticing the checklist | Filters work normally; fees included |
-| 2. Seat taken | 30 s queue → seats | Buying four tickets ($300, close to the stage) when the seats being viewed are taken | Seats taken 20 s after a pick; inline banner; auto-move to similar seats |
+| 2. Seat taken | 30 s queue → seats | Buying three tickets ($300, close to the stage) when the seats being viewed are taken | Seats taken 20 s after a pick; inline banner; auto-move to similar seats |
 | 3. Change & checkout | 30 s queue → seats | Changing seats from checkout when Sam texts that they broke their leg and need ADA seats | Text on first reaching checkout; change from checkout. Until the text, wheelchair spaces look like ordinary seats, and any picked become ordinary (logged as `adaConcealed`) |
 
 Task 4 (the long queue) has been retired: it no longer appears on the admin page.
